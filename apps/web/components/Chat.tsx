@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Send, BookOpen } from "lucide-react";
 import { queryDocuments } from "@/lib/api-client";
 import type { Answer } from "@/lib/types";
@@ -8,11 +8,40 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 
-export default function Chat() {
+interface ChatProps {
+  externalQuestion?: string | null;
+}
+
+export default function Chat({ externalQuestion }: ChatProps = {}) {
   const [question, setQuestion] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Listen for external question insertion
+  useEffect(() => {
+    const handleInsertQuestion = (event: any) => {
+      const questionText = event.detail;
+      setQuestion(questionText);
+      // Auto-submit after a brief delay
+      setTimeout(() => {
+        const form = document.querySelector('form');
+        if (form) {
+          form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
+      }, 100);
+    };
+
+    window.addEventListener('insertQuestion', handleInsertQuestion);
+    return () => window.removeEventListener('insertQuestion', handleInsertQuestion);
+  }, []);
+
+  // Handle external question prop
+  useEffect(() => {
+    if (externalQuestion) {
+      setQuestion(externalQuestion);
+    }
+  }, [externalQuestion]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

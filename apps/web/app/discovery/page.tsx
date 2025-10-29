@@ -2,14 +2,19 @@
 
 import { useState, useCallback } from "react";
 import Link from "next/link";
-import { ArrowLeft, Upload, FileText, Copy, Download, AlertCircle, CheckCircle2 } from "lucide-react";
-import { analyzeDiscovery, downloadJSON } from "@/lib/api-client";
+import { ArrowLeft, Upload, FileText, Copy, Download, AlertCircle, CheckCircle2, Sparkles } from "lucide-react";
+import { analyzeDiscovery, downloadJSON, fetchSampleText } from "@/lib/api-client";
 import type { DiscoveryResult } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+const SAMPLE_TRANSCRIPTS = [
+  { label: "Kickoff Meeting", url: "/samples/customer_meeting_transcript_01.txt" },
+  { label: "Discovery Notes", url: "/samples/discovery_notes_02.txt" },
+];
 
 export default function DiscoveryPage() {
   const [activeTab, setActiveTab] = useState<"upload" | "paste">("paste");
@@ -19,6 +24,7 @@ export default function DiscoveryPage() {
   const [result, setResult] = useState<DiscoveryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [loadingSample, setLoadingSample] = useState<string | null>(null);
 
   const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -77,6 +83,20 @@ export default function DiscoveryPage() {
     downloadJSON(result, `discovery-${Date.now()}.json`);
   };
 
+  const handleLoadSample = async (url: string, label: string) => {
+    setLoadingSample(label);
+    try {
+      const sampleText = await fetchSampleText(url);
+      setText(sampleText);
+      setActiveTab("paste");
+      setError(null);
+    } catch (err) {
+      setError(`Failed to load ${label}`);
+    } finally {
+      setLoadingSample(null);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-12">
@@ -100,8 +120,11 @@ export default function DiscoveryPage() {
           </p>
         </div>
 
-        {/* Main Content */}
-        <div className="max-w-4xl mx-auto space-y-6">
+        {/* Main Content with Sidebar */}
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr_320px] gap-6">
+            {/* Left Column - Main Content */}
+            <div className="space-y-6">
           {/* Input Section */}
           <Card>
             <CardHeader>
@@ -344,6 +367,52 @@ export default function DiscoveryPage() {
               </CardContent>
             </Card>
           )}
+            </div>
+
+            {/* Right Column - Sample Panel */}
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Sparkles className="w-5 h-5" />
+                    Try a Sample Transcript
+                  </CardTitle>
+                  <CardDescription>
+                    Quick start with example transcripts
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {/* Sample Buttons */}
+                  {SAMPLE_TRANSCRIPTS.map((sample) => (
+                    <Button
+                      key={sample.url}
+                      onClick={() => handleLoadSample(sample.url, sample.label)}
+                      disabled={loadingSample === sample.label}
+                      variant="outline"
+                      className="w-full"
+                    >
+                      <FileText className="w-4 h-4 mr-2" />
+                      {loadingSample === sample.label ? "Loading..." : `Load ${sample.label}`}
+                    </Button>
+                  ))}
+
+                  {/* Download ZIP */}
+                  <div className="pt-3 border-t">
+                    <Button 
+                      asChild
+                      variant="outline"
+                      className="w-full"
+                    >
+                      <a href="/samples/samples_pack.zip" download>
+                        <Download className="w-4 h-4 mr-2" />
+                        Download All Samples
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
 
         {/* Footer */}

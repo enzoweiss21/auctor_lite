@@ -1,0 +1,24 @@
+# Security & Compliance Policy – Nimbus Analytics
+## 1. Purpose
+Defines security standards and compliance requirements for all customer
+environments provisioned under Nimbus Analytics.
+## 2. Access Control
+- All production systems require SSO authentication via Okta.
+- MFA is mandatory for all admin accounts.
+- Access reviews occur quarterly under the Security Team.
+## 3. Data Protection
+- Customer data is encrypted at rest (AES-256) and in transit (TLS 1.2+).
+- Backup retention: 90 days.
+- Access to encryption keys is limited to the Security Operations group.
+## 4. Incident Response
+If a data breach or critical security issue occurs:
+1. Notify **security@nimbus.io** immediately.
+2. Create an incident ticket in **JIRA Project: SEC-ALERTS**.
+3. The Security Team must issue a customer notice within **48 hours**.
+## 5. Compliance
+Nimbus complies with:
+- SOC 2 Type II
+- GDPR
+- ISO 27001
+Annual audits are managed by the Compliance Officer.
+

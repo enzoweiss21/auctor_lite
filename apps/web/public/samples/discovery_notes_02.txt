@@ -1,0 +1,12 @@
+Discovery Notes – Northwind
+- Requirements:
+  * Must enable SSO (Okta acceptable; Azure AD nice-to-have Q1)
+  * Require dashboard access for Sales and Ops
+- Risks:
+  * Unclear data ownership; likelihood medium, impact high
+  * Potential Redshift schema drift; likelihood low, impact medium
+  * Mitigate with weekly schema checks and owners list
+- Open Questions:
+  * Who signs off on SSO config? Due date: next Wednesday
+  * Which team owns Salesforce field mapping? Owner: Ops Engineering
+

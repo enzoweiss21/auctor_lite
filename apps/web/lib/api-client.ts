@@ -138,3 +138,31 @@ export function downloadJSON(data: any, filename: string = "data.json") {
   URL.revokeObjectURL(url);
 }
 
+export async function ingestFromUrl(url: string): Promise<IngestResponse> {
+  const res = await fetch(url);
+  const blob = await res.blob();
+  const file = new File([blob], url.split('/').pop() || 'sample.txt', { type: blob.type || 'text/plain' });
+  
+  const formData = new FormData();
+  formData.append("file", file);
+  
+  const response = await fetch(`${API_BASE}/ingest`, {
+    method: "POST",
+    headers: { 
+      "Authorization": `Bearer ${AUTH_TOKEN}` 
+    },
+    body: formData
+  });
+  
+  if (!response.ok) {
+    throw new Error(`Ingest failed: ${response.status}`);
+  }
+  
+  return response.json();
+}
+
+export async function fetchSampleText(url: string): Promise<string> {
+  const response = await fetch(url);
+  return await response.text();
+}
+

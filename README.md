@@ -83,14 +83,37 @@ Visit http://localhost:3000
 - **Onboarding Agent** → `/agent` - RAG chat for Q&A
 - **DiscoveryBot** → `/discovery` - Extract requirements/risks
 
-### 5. Seed Demo Data
+### 5. Try Built-in Samples
+
+Both tools include 2 unique sample files for quick testing:
+
+**Onboarding Agent** (`/agent`):
+- Click "Ingest Onboarding Guide" to load customer onboarding procedures
+- Click "Ingest Security Policy" to load compliance documentation
+- Try 5 example questions with one click
+- Download all samples as ZIP
+
+**DiscoveryBot** (`/discovery`):
+- Click "Load Kickoff Meeting" to load a meeting transcript
+- Click "Load Discovery Notes" to load structured discovery notes
+- Download all samples as ZIP
+
+**Sample Files** (2 per agent, 4 total):
+- **Onboarding Agent**:
+  - `onboarding_guide.txt` - Nimbus Analytics customer onboarding guide
+  - `security_policy.txt` - Security & compliance policy
+- **DiscoveryBot**:
+  - `customer_meeting_transcript_01.txt` - Kickoff call transcript (Acme Corp)
+  - `discovery_notes_02.txt` - Discovery meeting notes (Northwind)
+
+### 6. Seed Demo Data (Alternative)
 
 ```bash
 # From repo root
 python scripts/seed_demo.py
 ```
 
-### 6. Run Evaluation
+### 7. Run Evaluation
 
 ```bash
 API_BASE=http://localhost:8000 python scripts/evaluate.py
@@ -223,15 +246,31 @@ Sample results from `evaluate.py`:
 
 ## 📝 2-Minute Demo Script
 
+### Onboarding Agent Demo
 1. **Start services** (API on :8000, Web on :3000)
-2. **Upload a document**: Drag a PDF with company policies
-3. **Wait for ingestion**: Should see "Ingested X chunks"
-4. **Ask questions**:
+2. **Go to** http://localhost:3000/agent
+3. **Click** "Ingest Onboarding Guide" (right sidebar)
+4. **Wait** for confirmation (~5 seconds)
+5. **Click** "Ingest Security Policy"
+6. **Click** any example question to auto-submit
+7. **View** answer with citations and sources
+
+### DiscoveryBot Demo
+1. **Go to** http://localhost:3000/discovery
+2. **Click** "Load Kickoff Meeting" (right sidebar)
+3. **Click** "Analyze Transcript"
+4. **Review** extracted requirements, risks, and questions
+5. **Click** "Copy JSON" or "Download JSON"
+
+### Manual Upload Demo
+1. **Upload a document**: Drag a PDF with company policies
+2. **Wait for ingestion**: Should see "Ingested X chunks"
+3. **Ask questions**:
    - "What is our PTO policy?"
    - "How do I submit expenses?"
    - "What are our working hours?"
-5. **Show citations**: Each answer includes numbered sources
-6. **Check latency**: Displayed in UI (typically 1-2s)
+4. **Show citations**: Each answer includes numbered sources
+5. **Check latency**: Displayed in UI (typically 1-2s)
 
 ## ⚡ Performance
 

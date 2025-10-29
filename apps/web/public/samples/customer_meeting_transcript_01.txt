@@ -1,0 +1,12 @@
+[Kickoff Call – Acme Corp – 2025-09-14]
+Attendees: Priya (CSM), Leo (SE), Dana (Security), Victor (Acme PM)
+Priya: Goal is pilot by Oct 10. Must-have: SSO before any user access. Okta preferred.
+Leo: We need API keys for Salesforce and Snowflake. Who can provision those?
+Victor: I can request Snowflake today; Salesforce keys by Friday.
+Dana: We need SOC2 evidence during vendor review. MFA required for admin users.
+Priya: Risks? Timeline is tight; data quality from Salesforce might be messy.
+Leo: Mitigation: staging validation step before syncing to prod.
+Victor: Open question: do you support Azure AD if we expand later?
+Dana: If there's any incident, notify security@acme.com within 24h.
+Priya: Owners—Victor for API keys; Leo for validation pipeline. Review on Sept 30.
+

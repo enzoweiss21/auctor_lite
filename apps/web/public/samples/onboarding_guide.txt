@@ -1,0 +1,52 @@
+# Customer Onboarding Guide – Nimbus Analytics
+## 1. Overview
+Nimbus Analytics provides enterprise data dashboards for Fortune 500 clients.
+Every new client goes through a standardized onboarding process managed by the
+Solutions Engineering (SE) and Customer Success (CS) teams.
+## 2. Roles & Responsibilities
+- The **Solutions Engineer** is responsible for provisioning new tenants,
+  configuring integrations, and setting up authentication.
+- The **Customer Success Manager (CSM)** oversees kickoff calls, adoption
+  metrics, and post-launch training.
+- The **Security Team** approves all SSO configurations and reviews data-access
+  requests.
+## 3. Tenant Provisioning
+To provision a new tenant:
+1. Log into the **Admin Console** at https://admin.nimbus.io.
+2. Select **Create Tenant**.
+3. Enter the company domain and billing contact.
+4. Assign a Solutions Engineer as the tenant owner.
+Provisioning usually completes within **2 business days**.
+## 4. Authentication (SSO)
+Single Sign-On (SSO) must be configured **before** the customer's first data
+import. The Security Team reviews and approves each configuration.
+Supported SSO methods:
+- Okta (preferred)
+- Azure AD
+- Google Workspace
+All approvals are tracked in the **Security Approval Tracker – Sheet 3**.
+## 5. Data Integration
+Clients may integrate one or more data sources:
+- Salesforce
+- Snowflake
+- Redshift
+Each integration requires an API key issued by the SE team.
+Integration failures should be logged in **JIRA Project: ONBOARD-OPS**.
+## 6. Kickoff Checklist
+Before the official launch meeting:
+- Tenant provisioned ✅
+- SSO approved ✅
+- Data integration verified ✅
+- CSM scheduled kickoff call ✅
+## 7. Escalation Policy
+If onboarding issues are not resolved within **5 business days**, the CSM must
+escalate to the Director of Customer Success.
+Critical issues (SSO outage, data corruption) must be reported to
+**security@nimbus.io** within 2 hours.
+## 8. Metrics
+Onboarding is considered complete when:
+- All integrations pass validation tests
+- The client dashboard is live
+- The CSM delivers the onboarding summary email
+Average onboarding duration: **9.4 days**.
+
