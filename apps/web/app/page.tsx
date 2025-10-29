@@ -8,6 +8,11 @@ export default function Home() {
       <div className="container mx-auto px-4 py-16">
         {/* Header */}
         <div className="text-center mb-16">
+          <div className="mb-3">
+            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
+              Application to Auctor internship - built by enzo weiss
+            </span>
+          </div>
           <h1 className="text-5xl font-bold tracking-tight mb-4">
             Auctor-lite
           </h1>
