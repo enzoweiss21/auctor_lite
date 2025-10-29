@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageSquare, Search } from "lucide-react";
+import { MessageSquare, Search, Github, Linkedin, Globe } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
@@ -16,9 +16,40 @@ export default function Home() {
           <h1 className="text-5xl font-bold tracking-tight mb-4">
             Auctor-lite
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
             Choose a tool to get started
           </p>
+          
+          {/* Social Links */}
+          <div className="flex items-center justify-center gap-4">
+            <a
+              href="https://www.enzoweiss.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-background/50 border border-border hover:bg-accent hover:border-primary transition-all group"
+            >
+              <Globe className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="text-sm font-medium">Website</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/enzoweiss/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-background/50 border border-border hover:bg-accent hover:border-primary transition-all group"
+            >
+              <Linkedin className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="text-sm font-medium">LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/enzoweiss21/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-background/50 border border-border hover:bg-accent hover:border-primary transition-all group"
+            >
+              <Github className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="text-sm font-medium">GitHub</span>
+            </a>
+          </div>
         </div>
 
         {/* Tool Cards */}
