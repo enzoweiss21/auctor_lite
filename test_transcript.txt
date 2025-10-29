@@ -1,0 +1,5 @@
+We need SSO before launch; Okta preferred. Customer wants Salesforce + Snowflake integration.
+Risk: timeline is tight; data quality might be inconsistent. Suggest a staging validation step.
+Open question: who owns provisioning API keys? Target date next Friday.
+Must-have: SOC2 evidence before kickoff. Nice-to-have: Azure AD later.
+
