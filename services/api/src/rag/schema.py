@@ -1,7 +1,7 @@
 """Pydantic models for RAG pipeline."""
 from typing import Literal, Optional
 from datetime import date
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Chunk(BaseModel):
@@ -49,6 +49,23 @@ class IngestResponse(BaseModel):
 
 
 # DiscoveryBot models
+def _normalize_level(v: str) -> str:
+    """Normalize risk level values to standard format."""
+    if not isinstance(v, str):
+        return v
+    s = v.strip().lower()
+    mapping = {
+        "low": "low",
+        "lo": "low",
+        "medium": "med",
+        "mid": "med",
+        "med": "med",
+        "high": "high",
+        "hi": "high",
+    }
+    return mapping.get(s, s)
+
+
 class Requirement(BaseModel):
     """A requirement extracted from a transcript."""
     
@@ -64,6 +81,12 @@ class Risk(BaseModel):
     impact: Literal["low", "med", "high"]
     likelihood: Literal["low", "med", "high"]
     mitigation: str
+
+    @field_validator("impact", "likelihood", mode="before")
+    @classmethod
+    def normalize_levels(cls, v):
+        """Normalize 'medium'→'med', 'hi'→'high', 'lo'→'low' before validation."""
+        return _normalize_level(v)
 
 
 class OpenQuestion(BaseModel):
